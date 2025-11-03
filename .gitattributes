@@ -1,0 +1,30 @@
+# Set default behavior to automatically normalize line endings
+* text=auto
+
+# Explicitly declare text files you want normalized
+*.cs      text
+*.cshtml  text
+*.html    text
+*.htm     text
+*.js      text
+*.css     text
+*.json    text
+*.xml     text
+*.config  text
+*.md      text
+*.txt     text
+
+# Binary files - never modify line endings
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.pdf     binary
+*.zip     binary
+*.dll     binary
+*.exe     binary
+*.woff    binary
+*.woff2   binary
+*.ttf     binary
+*.eot     binary

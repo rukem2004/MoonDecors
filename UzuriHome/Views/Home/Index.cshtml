@@ -1,0 +1,202 @@
+﻿@model IEnumerable<MoonDecors.Models.Product>
+@{
+    ViewData["Title"] = "Product Gallery";
+    var productsList = Model?.ToList() ?? new List<MoonDecors.Models.Product>();
+    var displayList = productsList.AsEnumerable().Reverse().ToList();
+}
+
+<!-- ===== Professional Banner Section ===== -->
+<div class="banner-wrapper position-relative overflow-hidden mb-5">
+    <div class="banner position-relative text-center">
+        <img src="~/images/background.jpg" alt="Uzuri Home Banner"
+             class="banner-img img-fluid rounded-3 shadow-sm" />
+        <div class="banner-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+        <div class="banner-text position-absolute top-50 start-50 translate-middle text-white px-3">
+            <h1 class="display-5 fw-bold fade-in">Welcome to Moon Decors</h1>
+            <p class="lead mt-3 fade-in">Quality Home Decor Solutions</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Enhanced Banner Subtext ===== -->
+<div class="container text-center mb-5">
+    <p class="banner-subtext fw-semibold fs-4 mb-3">Discover Our Premium Collection</p>
+    <p class="text-muted">Beautiful pieces to transform your living space</p>
+</div>
+
+<!-- ===== Professional Product Gallery Section ===== -->
+<section id="Products" class="gallery-section">
+    <div class="container my-5">
+        <div class="row g-4">
+            @{
+                int index = 0;
+            }
+            @foreach (var product in displayList)
+            {
+                var imageUrl = string.IsNullOrWhiteSpace(product.ImageUrl) || product.ImageUrl.Contains("background.jpg")
+                ? Url.Content("~/images/placeholder.jpg")
+                : Url.Content(product.ImageUrl);
+
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card border-0 shadow-sm rounded-3 h-100 product-card fade-in">
+                        <div class="image-container position-relative overflow-hidden">
+                            <img src="@imageUrl"
+                                 alt="@product.Name"
+                                 class="card-img-top product-img"
+                                 data-index="@index"
+                                 style="opacity: 1;" />
+
+                            <div class="hover-overlay d-flex flex-column justify-content-end p-3">
+                                <h6 class="mb-1 text-white fw-bold">@product.Name</h6>
+                                <p class="text-white small mb-2">@product.Description</p>
+                                <div class="price-badge bg-warning text-dark px-2 py-1 rounded-pill d-inline-block mb-2">
+                                    <strong>$@product.Price</strong>
+                                </div>
+                                <button class="btn btn-light btn-sm quick-view-btn"
+                                        data-index="@index">
+                                    Quick View
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="card-title fw-bold text-dark mb-2">@product.Name</h6>
+                            <p class="card-text text-muted small mb-3">@product.Description</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-primary fw-bold fs-5">$@product.Price</span>
+                                <span class="text-warning small">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                index++;
+            }
+        </div>
+
+        @if (!productsList.Any())
+        {
+            <div class="text-center py-5">
+                <div class="empty-state">
+                    <i class="bi bi-inbox display-1 text-muted mb-4"></i>
+                    <h4 class="text-muted mb-3">No Products Available</h4>
+                    <p class="text-muted">We're preparing something special for you. Check back soon!</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- ===== Image Only Modal Carousel ===== -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-body p-0 position-relative">
+                <!-- Close Button -->
+                <button type="button" class="modal-close-btn" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+                <div id="imageCarousel" class="carousel slide" data-bs-ride="false">
+                    <div class="carousel-inner">
+                        @{
+                            int modalIndex = 0;
+                            var modalList = displayList;
+                        }
+                        @foreach (var product in modalList)
+                        {
+                            var modalImageUrl = string.IsNullOrWhiteSpace(product.ImageUrl) || product.ImageUrl.Contains("background.jpg")
+                            ? Url.Content("~/images/placeholder.jpg")
+                            : Url.Content(product.ImageUrl);
+
+                            <div class="carousel-item @(modalIndex == 0 ? "active" : "")" data-bs-index="@modalIndex">
+                                <!-- Image Section Only -->
+                                <div class="modal-image-section">
+                                    <div class="image-zoom-container">
+                                        <img src="@modalImageUrl"
+                                             class="zoomable-image img-fluid rounded-3 shadow"
+                                             alt="@product.Name"
+                                             style="opacity: 1;" />
+                                        <!-- Zoom controls will be added dynamically by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                            modalIndex++;
+                        }
+                    </div>
+                    <!-- Carousel Controls -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Professional Contact Section ===== -->
+<section id="Contact" class="contact-section mt-5 p-5 rounded-3 shadow-sm text-center">
+    <div class="container">
+        <h3 class="fw-bold text-primary mb-4">Get In Touch</h3>
+        <p class="text-muted mb-5 lead">We're here to help you find the perfect pieces for your home</p>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="contact-card p-4 rounded-3 h-100 shadow-sm">
+                    <div class="contact-icon mb-3">
+                        <i class="bi bi-geo-alt-fill fs-1 text-primary"></i>
+                    </div>
+                    <h6 class="fw-semibold text-accent mb-2">Visit Our Store</h6>
+                    <p class="mb-0 text-muted">Naivas south c shop no 2 ground floor, Nairobi, Kenya</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="contact-card p-4 rounded-3 h-100 shadow-sm">
+                    <div class="contact-icon mb-3">
+                        <i class="bi bi-whatsapp fs-1 text-success"></i>
+                    </div>
+                    <h6 class="fw-semibold text-accent mb-2">Chat on WhatsApp</h6>
+                    <p class="mb-2 text-muted">+254 722 419 444</p>
+                    <a href="https://wa.me/254722419444?text=Hello! I'm interested in your products. Can you provide more information?"
+                       class="btn btn-success btn-sm mt-2"
+                       target="_blank">
+                        <i class="bi bi-whatsapp"></i> Start Chat
+                    </a>
+                   
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="contact-card p-4 rounded-3 h-100 shadow-sm">
+                    <div class="contact-icon mb-3">
+                        <i class="bi bi-envelope-fill fs-1 text-info"></i>
+                    </div>
+                    <h6 class="fw-semibold text-accent mb-2">Email Us</h6>
+                    <p class="mb-0 text-muted">
+                        <a href="mailto:affanmansoor2@gmail.com" class="text-decoration-none text-dark">affanmansoor2@gmail.com</a>
+                    </p>
+                    <a href="mailto:affanmansoor2@gmail.com?subject=Inquiry about Moon Decors Products"
+                       class="btn btn-outline-info btn-sm mt-2">
+                        <i class="bi bi-envelope"></i> Send Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- 🔼 Professional Back to Top Button -->
+<button id="backToTopBtn" class="btn btn-primary rounded-circle shadow back-to-top-btn">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
+@section Scripts {
+    <script src="~/js/site.js"></script>
+}
